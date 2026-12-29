@@ -1,0 +1,36 @@
+
+.students-container {
+  padding: 30px;
+  text-align: center;
+}
+
+.students-container h1 {
+  color: #263b80;
+}
+
+.filters {
+  margin: 25px;
+}
+
+.filters a {
+  display: inline-block;
+  margin: 8px;
+  padding: 10px 20px;
+  background: #263b80;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,26 @@
+
+.details {
+  text-align: center;
+  padding: 50px;
+}
+
+.details img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details h1 {
+  color: #263b80;
+}
+
+.details a {
+  display: inline-block;
+  margin-top: 20px;
+  background: #263b80;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+}

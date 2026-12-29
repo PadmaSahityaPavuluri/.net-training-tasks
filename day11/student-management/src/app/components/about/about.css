@@ -1,0 +1,14 @@
+
+.about {
+  text-align: center;
+  padding: 70px 30px;
+}
+
+.about h1 {
+  color: #263b80;
+}
+
+.about p {
+  font-size: 18px;
+  line-height: 1.8;
+}

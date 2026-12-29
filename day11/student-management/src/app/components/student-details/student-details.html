@@ -1,0 +1,24 @@
+
+<div class="details">
+
+  @if (student) {
+
+    <img [src]="student.image" [alt]="student.name">
+
+    <h1>{{ student.name }}</h1>
+
+    <p><b>Student ID:</b> {{ student.id }}</p>
+
+    <p><b>Roll Number:</b> {{ student.rollNumber }}</p>
+
+    <p><b>Department:</b> {{ student.department }}</p>
+
+    <p><b>Email:</b> {{ student.email }}</p>
+
+  } @else {
+    <h2>Student Not Found</h2>
+  }
+
+  <a routerLink="/students">Back to Students</a>
+
+</div>

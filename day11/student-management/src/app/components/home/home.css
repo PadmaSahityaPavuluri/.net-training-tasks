@@ -1,0 +1,24 @@
+
+.home {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.home h1 {
+  color: #263b80;
+  font-size: 32px;
+}
+
+.home p {
+  font-size: 18px;
+  margin: 20px;
+}
+
+.home a {
+  display: inline-block;
+  background: #263b80;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+}
