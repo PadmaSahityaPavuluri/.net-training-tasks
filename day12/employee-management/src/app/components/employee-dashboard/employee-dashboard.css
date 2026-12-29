@@ -1,0 +1,12 @@
+.card {
+  border-radius: 12px;
+}
+
+h2, h4 {
+  font-weight: 600;
+}
+
+.badge {
+  padding: 8px 12px;
+  font-size: 12px;
+}

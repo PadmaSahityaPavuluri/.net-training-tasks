@@ -1,0 +1,83 @@
+
+<div class="container">
+
+  <h2 class="text-primary mb-4">Employee Dashboard</h2>
+
+  <div class="alert alert-success">
+    Welcome, {{ employee?.name }}!
+  </div>
+
+  <!-- Employee Profile -->
+
+  <div class="card shadow p-4 mb-4">
+
+    <h4 class="text-primary mb-3">My Profile</h4>
+
+    <p><strong>Name:</strong> {{ employee?.name }}</p>
+
+    <p><strong>Email:</strong> {{ employee?.email }}</p>
+
+    <p><strong>Role:</strong> {{ employee?.role }}</p>
+
+    <p><strong>Employee ID:</strong> EMP001</p>
+
+    <p><strong>Department:</strong> Development</p>
+
+  </div>
+
+  <!-- Assigned Tasks -->
+
+  <div class="card shadow p-4">
+
+    <h4 class="text-primary mb-3">My Assigned Tasks</h4>
+
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Task ID</th>
+          <th>Task Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let task of tasks">
+
+          <td>{{ task.id }}</td>
+
+          <td>{{ task.title }}</td>
+
+          <td [ngSwitch]="task.status">
+
+            <span *ngSwitchCase="'Pending'"
+                  class="badge bg-warning text-dark">
+              Pending
+            </span>
+
+            <span *ngSwitchCase="'In Progress'"
+                  class="badge bg-info text-dark">
+              In Progress
+            </span>
+
+            <span *ngSwitchCase="'Completed'"
+                  class="badge bg-success">
+              Completed
+            </span>
+
+            <span *ngSwitchDefault class="badge bg-secondary">
+              Unknown
+            </span>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
