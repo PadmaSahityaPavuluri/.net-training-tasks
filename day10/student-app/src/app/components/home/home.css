@@ -1,0 +1,10 @@
+.home {
+  text-align: center;
+  padding: 80px 20px;
+  min-height: 250px;
+  background: #f2f6fc;
+}
+
+.home h2 {
+  color: #1976d2;
+}
