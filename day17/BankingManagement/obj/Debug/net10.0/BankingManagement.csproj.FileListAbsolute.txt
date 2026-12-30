@@ -1,0 +1,15 @@
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+C:\Users\padma\OneDrive\Desktop\.net-training-tasks\day17\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
