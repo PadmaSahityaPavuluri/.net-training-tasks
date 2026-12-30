@@ -1,0 +1,74 @@
+
+<div class="container mt-4 mb-5">
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Loading show details...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Show Details -->
+  <div *ngIf="show && !loading" class="row g-4">
+
+    <!-- Poster -->
+    <div class="col-md-4">
+      <img
+        [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x600?text=No+Image'"
+        [alt]="show.name"
+        class="img-fluid rounded shadow">
+    </div>
+
+    <!-- Information -->
+    <div class="col-md-8">
+
+      <h2 class="fw-bold">{{ show.name }}</h2>
+
+      <p class="text-muted">
+        {{ show.premiered || 'Release date unavailable' }}
+        | {{ show.language || 'Language unavailable' }}
+      </p>
+
+      <div class="mb-3">
+        <span class="badge bg-success me-2">
+          {{ show.status }}
+        </span>
+
+        <span class="badge bg-warning text-dark">
+          Rating: {{ show.rating?.average || 'Not Rated' }}
+        </span>
+      </div>
+
+      <h5>Genres</h5>
+      <p>
+        <span
+          *ngFor="let genre of show.genres"
+          class="badge bg-primary me-2">
+          {{ genre }}
+        </span>
+      </p>
+
+      <h5>Summary</h5>
+      <p [innerHTML]="show.summary || 'No summary available.'"></p>
+
+      <h5>Runtime</h5>
+      <p>{{ show.runtime || 'Not available' }} minutes</p>
+
+      <h5>Network</h5>
+      <p>
+        {{ show.network?.name || show.webChannel?.name || 'Not available' }}
+      </p>
+
+      <a routerLink="/shows" class="btn btn-primary mt-3">
+        Back to Shows
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

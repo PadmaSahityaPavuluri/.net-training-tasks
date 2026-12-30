@@ -1,0 +1,13 @@
+.show-image {
+  height: 280px;
+  object-fit: cover;
+}
+
+.card {
+  transition: transform 0.3s ease;
+  border: none;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}

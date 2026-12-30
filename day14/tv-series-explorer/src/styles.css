@@ -1,0 +1,13 @@
+body {
+  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-size: 22px;
+}
+
+footer {
+  margin-top: 50px;
+}

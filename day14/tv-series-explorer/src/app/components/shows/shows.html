@@ -1,0 +1,159 @@
+
+<div class="container mt-4 mb-5">
+
+  <h2 class="text-center fw-bold mb-4">Explore TV Shows</h2>
+
+  <!-- Search -->
+  <form class="input-group mb-4" (ngSubmit)="searchShows()">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search TV shows..."
+      name="searchText"
+      [(ngModel)]="searchText">
+
+    <button
+      class="btn btn-primary"
+      type="submit"
+      [disabled]="loading">
+
+      <span
+        *ngIf="loading"
+        class="spinner-border spinner-border-sm me-2">
+      </span>
+
+      Search
+    </button>
+
+  </form>
+
+  <!-- Filters -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedLanguage"
+        name="language">
+
+        <option value="">All Languages</option>
+        <option value="English">English</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Korean">Korean</option>
+
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedGenre"
+        name="genre">
+
+        <option value="">All Genres</option>
+        <option value="Drama">Drama</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Action">Action</option>
+        <option value="Science-Fiction">Science-Fiction</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Romance">Romance</option>
+
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRating"
+        name="rating">
+
+        <option value="">All Ratings</option>
+        <option value="8">8 and above</option>
+        <option value="7">7 and above</option>
+        <option value="6">6 and above</option>
+
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        name="status">
+
+        <option value="">All Statuses</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+        <option value="In Development">In Development</option>
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Clear Filters -->
+  <div class="text-end mb-3">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      type="button"
+      (click)="clearFilters()"
+      [disabled]="loading">
+
+      Clear Filters
+
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center my-5">
+
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <p class="mt-2">Loading TV shows...</p>
+
+  </div>
+
+  <!-- Error -->
+  <div
+    *ngIf="!loading && errorMessage"
+    class="alert alert-danger">
+
+    {{ errorMessage }}
+
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="!loading && !errorMessage">
+
+    <p class="text-muted">
+      Showing {{ filteredShows.length }} TV shows
+    </p>
+
+    <div class="row g-4">
+
+      <div
+        class="col-lg-3 col-md-4 col-sm-6"
+        *ngFor="let show of filteredShows">
+
+        <app-show-card [show]="show"></app-show-card>
+
+      </div>
+
+    </div>
+
+    <!-- No Results -->
+    <div
+      *ngIf="filteredShows.length === 0"
+      class="alert alert-warning text-center">
+
+      No TV shows found. Try another search.
+
+    </div>
+
+  </div>
+
+</div>

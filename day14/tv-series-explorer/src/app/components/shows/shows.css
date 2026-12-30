@@ -1,0 +1,13 @@
+.container {
+  min-height: 70vh;
+}
+
+.form-select,
+.form-control {
+  cursor: pointer;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
