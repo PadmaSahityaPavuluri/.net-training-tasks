@@ -1,0 +1,18 @@
+
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+
+export function emailDomainValidator(
+  allowedDomains: string[]
+): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+
+    if (!value) return null;
+
+    const domain = value.substring(value.lastIndexOf('@') + 1).toLowerCase();
+
+    return allowedDomains.includes(domain)
+      ? null
+      : { invalidEmailDomain: true };
+  };
+}

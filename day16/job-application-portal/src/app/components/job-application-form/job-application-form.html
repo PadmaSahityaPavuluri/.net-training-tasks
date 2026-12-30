@@ -1,0 +1,539 @@
+
+<div class="container">
+
+  <div class="form-heading text-center">
+    <h2 class="fw-bold">Job Application Portal</h2>
+    <p class="text-muted">Complete your application below</p>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert alert-success alert-dismissible">
+      {{ successMessage }}
+      <button
+        type="button"
+        class="btn-close"
+        (click)="successMessage = ''">
+      </button>
+    </div>
+  }
+
+  <!-- Reactive Forms Demonstration Buttons -->
+
+  <div class="d-flex gap-2 flex-wrap mb-4">
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      (click)="loadSampleData()">
+      Load Sample Data (patchValue)
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline-success"
+      (click)="setPersonalInformation()">
+      Set Personal Data (setValue)
+    </button>
+
+  </div>
+
+  <form
+    [formGroup]="applicationForm"
+    (ngSubmit)="submitApplication()">
+
+    <!-- 1. Personal Information -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">1. Personal Information</h5>
+      </div>
+
+      <div class="card-body row g-3" formGroupName="personalInformation">
+
+        <div class="col-md-6">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-control" formControlName="fullName">
+
+          @if (applicationForm.get('personalInformation.fullName')?.touched &&
+          applicationForm.get('personalInformation.fullName')?.invalid) {
+            <small class="text-danger">Enter a valid name (minimum 3 characters).</small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-control" formControlName="email">
+
+          @if (applicationForm.get('personalInformation.email')?.touched &&
+          applicationForm.get('personalInformation.email')?.invalid) {
+            <small class="text-danger">
+              Enter a valid Gmail, Outlook or Yahoo email address.
+            </small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-control" formControlName="phoneNumber">
+
+          @if (applicationForm.get('personalInformation.phoneNumber')?.touched &&
+          applicationForm.get('personalInformation.phoneNumber')?.invalid) {
+            <small class="text-danger">Enter a 10-digit phone number.</small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Date of Birth *</label>
+          <input type="date" class="form-control" formControlName="dateOfBirth">
+
+          @if (applicationForm.get('personalInformation.dateOfBirth')?.touched &&
+          applicationForm.get('personalInformation.dateOfBirth')?.invalid) {
+            <small class="text-danger">You must be at least 18 years old.</small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Gender *</label>
+
+          <div class="mt-2">
+
+            <label class="me-3">
+              <input type="radio" formControlName="gender" value="Male">
+              Male
+            </label>
+
+            <label class="me-3">
+              <input type="radio" formControlName="gender" value="Female">
+              Female
+            </label>
+
+            <label>
+              <input type="radio" formControlName="gender" value="Other">
+              Other
+            </label>
+
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">City *</label>
+          <input type="text" class="form-control" formControlName="city">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Address *</label>
+          <textarea
+            class="form-control"
+            rows="2"
+            formControlName="address">
+          </textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">PIN Code *</label>
+          <input type="text" class="form-control" formControlName="pinCode">
+
+          @if (applicationForm.get('personalInformation.pinCode')?.touched &&
+          applicationForm.get('personalInformation.pinCode')?.invalid) {
+            <small class="text-danger">Enter a valid 6-digit PIN code.</small>
+          }
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. Educational Information -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">2. Educational Information</h5>
+      </div>
+
+      <div class="card-body row g-3" formGroupName="educationalInformation">
+
+        <div class="col-md-6">
+          <label class="form-label">Qualification *</label>
+
+          <select class="form-select" formControlName="qualification">
+            <option value="">Select Qualification</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="B.E">B.E</option>
+            <option value="M.Tech">M.Tech</option>
+            <option value="MBA">MBA</option>
+            <option value="B.Sc">B.Sc</option>
+            <option value="M.Sc">M.Sc</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Specialization *</label>
+          <input type="text" class="form-control" formControlName="specialization">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">College Name *</label>
+          <input type="text" class="form-control" formControlName="collegeName">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Graduation Year *</label>
+          <input
+            type="number"
+            class="form-control"
+            formControlName="graduationYear">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Percentage *</label>
+          <input
+            type="number"
+            class="form-control"
+            formControlName="percentage">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Professional Information -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0">3. Professional Information</h5>
+      </div>
+
+      <div class="card-body row g-3" formGroupName="professionalInformation">
+
+        <div class="col-md-6">
+          <label class="form-label">Job Role *</label>
+
+          <select class="form-select" formControlName="jobRole">
+            <option value="">Select Job Role</option>
+            <option value=".NET Developer">.NET Developer</option>
+            <option value="Angular Developer">Angular Developer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Python Developer">Python Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Software Engineer">Software Engineer</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Experience Type *</label>
+
+          <select class="form-select" formControlName="experienceType">
+            <option value="Fresher">Fresher</option>
+            <option value="Experienced">Experienced</option>
+          </select>
+        </div>
+
+        @if (applicationForm.get('professionalInformation.experienceType')?.value === 'Experienced') {
+
+          <div class="col-md-6">
+            <label class="form-label">Years of Experience *</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="yearsOfExperience">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Previous Company *</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="previousCompany">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Notice Period *</label>
+            <select class="form-select" formControlName="noticePeriod">
+              <option value="">Select Notice Period</option>
+              <option value="Immediate">Immediate</option>
+              <option value="15 Days">15 Days</option>
+              <option value="30 Days">30 Days</option>
+              <option value="60 Days">60 Days</option>
+              <option value="90 Days">90 Days</option>
+            </select>
+          </div>
+
+        }
+
+        <div class="col-md-6">
+          <label class="form-label">Expected Salary (₹ per month) *</label>
+          <input
+            type="number"
+            class="form-control"
+            formControlName="expectedSalary">
+
+          <small class="text-muted">Minimum ₹15,000</small>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Preferred Location *</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="preferredLocation">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. Skills -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-warning">
+        <h5 class="mb-0">4. Skills</h5>
+      </div>
+
+      <div class="card-body">
+
+        <div formArrayName="skills">
+
+          @for (skill of skills.controls; track $index; let i = $index) {
+
+            <div class="border rounded p-3 mb-3" [formGroupName]="i">
+
+              <div class="row g-3">
+
+                <div class="col-md-5">
+                  <label class="form-label">Skill Name *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="skillName"
+                    placeholder="Example: Angular">
+                </div>
+
+                <div class="col-md-5">
+                  <label class="form-label">Proficiency Level *</label>
+
+                  <select class="form-select" formControlName="proficiencyLevel">
+                    <option value="">Select Level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger w-100"
+                    (click)="removeSkill(i)"
+                    [disabled]="skills.length === 1">
+                    Remove
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          }
+
+        </div>
+
+        @if (skills.hasError('duplicateSkills')) {
+          <p class="text-danger">
+            Duplicate skills are not allowed.
+          </p>
+        }
+
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addSkill()"
+          [disabled]="skills.length >= 10">
+          + Add Skill
+        </button>
+
+        <small class="text-muted ms-2">Maximum 10 skills</small>
+
+      </div>
+    </div>
+
+    <!-- 5. Projects -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">5. Projects</h5>
+      </div>
+
+      <div class="card-body">
+
+        <div formArrayName="projects">
+
+          @for (project of projects.controls; track $index; let i = $index) {
+
+            <div class="border rounded p-3 mb-3" [formGroupName]="i">
+
+              <div class="d-flex justify-content-between mb-3">
+                <h6>Project {{ i + 1 }}</h6>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="removeProject(i)">
+                  Remove Project
+                </button>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Project Title *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="projectTitle">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Technologies Used *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="technologiesUsed">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Project Description *</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  formControlName="projectDescription">
+                </textarea>
+                <small class="text-muted">Minimum 20 characters</small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">GitHub URL</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  formControlName="githubUrl"
+                  placeholder="https://github.com/username/repository">
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addProject()">
+          + Add Project
+        </button>
+
+      </div>
+    </div>
+
+    <!-- 6. Account Information -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">6. Account Information</h5>
+      </div>
+
+      <div class="card-body row g-3" formGroupName="accountInformation">
+
+        <div class="col-md-6">
+          <label class="form-label">Username *</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="username">
+
+          @if (applicationForm.get('accountInformation.username')?.touched &&
+          applicationForm.get('accountInformation.username')?.invalid) {
+            <small class="text-danger">
+              Username must contain at least 5 characters and start with a letter.
+            </small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Password *</label>
+          <input
+            type="password"
+            class="form-control"
+            formControlName="password">
+
+          <small class="text-muted">
+            Minimum 8 characters, uppercase, lowercase, number and special character.
+          </small>
+
+          @if (applicationForm.get('accountInformation.password')?.touched &&
+          applicationForm.get('accountInformation.password')?.invalid) {
+            <small class="text-danger d-block">
+              Password does not meet the strength requirements.
+            </small>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Confirm Password *</label>
+          <input
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword">
+
+          @if (applicationForm.get('accountInformation')?.hasError('passwordMismatch')) {
+            <small class="text-danger">
+              Passwords do not match.
+            </small>
+          }
+        </div>
+
+        <div class="col-12">
+
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="terms"
+              formControlName="termsAndConditions">
+
+            <label class="form-check-label" for="terms">
+              I agree to the terms and conditions *
+            </label>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Submit and Reset -->
+
+    <div class="text-center mb-5">
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg me-2">
+        Submit Application
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-lg"
+        (click)="resetForm()">
+        Reset Form
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

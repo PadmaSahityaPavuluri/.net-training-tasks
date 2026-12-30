@@ -1,0 +1,254 @@
+
+<div class="container">
+
+  @if (application) {
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold">Application Details</h2>
+        <p class="text-muted">Complete applicant information</p>
+      </div>
+
+      <a routerLink="/applications" class="btn btn-outline-primary">
+        Back to Applications
+      </a>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">1. Personal Information</h5>
+      </div>
+
+      <div class="card-body row g-3">
+
+        <div class="col-md-6">
+          <strong>Full Name:</strong>
+          <p>{{ application.personalInformation.fullName }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Email:</strong>
+          <p>{{ application.personalInformation.email }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Phone:</strong>
+          <p>{{ application.personalInformation.phoneNumber }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Date of Birth:</strong>
+          <p>{{ application.personalInformation.dateOfBirth | date:'dd MMM yyyy' }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Gender:</strong>
+          <p>{{ application.personalInformation.gender }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>City:</strong>
+          <p>{{ application.personalInformation.city }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>PIN Code:</strong>
+          <p>{{ application.personalInformation.pinCode }}</p>
+        </div>
+
+        <div class="col-12">
+          <strong>Address:</strong>
+          <p>{{ application.personalInformation.address }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Educational Information -->
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">2. Educational Information</h5>
+      </div>
+
+      <div class="card-body row g-3">
+
+        <div class="col-md-6">
+          <strong>Qualification:</strong>
+          <p>{{ application.educationalInformation.qualification }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Specialization:</strong>
+          <p>{{ application.educationalInformation.specialization }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>College:</strong>
+          <p>{{ application.educationalInformation.collegeName }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Graduation Year:</strong>
+          <p>{{ application.educationalInformation.graduationYear }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Percentage:</strong>
+          <p>{{ application.educationalInformation.percentage }}%</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Professional Information -->
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0">3. Professional Information</h5>
+      </div>
+
+      <div class="card-body row g-3">
+
+        <div class="col-md-6">
+          <strong>Job Role:</strong>
+          <p>{{ application.professionalInformation.jobRole }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Experience Type:</strong>
+          <p>{{ application.professionalInformation.experienceType }}</p>
+        </div>
+
+        @if (application.professionalInformation.experienceType === 'Experienced') {
+
+          <div class="col-md-6">
+            <strong>Years of Experience:</strong>
+            <p>{{ application.professionalInformation.yearsOfExperience }} years</p>
+          </div>
+
+          <div class="col-md-6">
+            <strong>Previous Company:</strong>
+            <p>{{ application.professionalInformation.previousCompany }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <strong>Notice Period:</strong>
+            <p>{{ application.professionalInformation.noticePeriod }}</p>
+          </div>
+
+        }
+
+        <div class="col-md-6">
+          <strong>Expected Salary:</strong>
+          <p>₹{{ application.professionalInformation.expectedSalary }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <strong>Preferred Location:</strong>
+          <p>{{ application.professionalInformation.preferredLocation }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-warning">
+        <h5 class="mb-0">4. Skills</h5>
+      </div>
+
+      <div class="card-body">
+
+        @for (skill of application.skills; track $index) {
+
+          <div class="skill-item mb-3">
+
+            <strong>{{ skill.skillName }}</strong>
+
+            <span class="badge bg-primary ms-2">
+              {{ skill.proficiencyLevel }}
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">5. Projects</h5>
+      </div>
+
+      <div class="card-body">
+
+        @if (application.projects.length > 0) {
+
+          @for (project of application.projects; track $index) {
+
+            <div class="border rounded p-3 mb-3">
+
+              <h5>{{ project.projectTitle }}</h5>
+
+              <p>
+                <strong>Technologies:</strong>
+                {{ project.technologiesUsed }}
+              </p>
+
+              <p>
+                <strong>Description:</strong>
+                {{ project.projectDescription }}
+              </p>
+
+              @if (project.githubUrl) {
+                <p>
+                  <strong>GitHub:</strong>
+                  <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+                    View Project
+                  </a>
+                </p>
+              }
+
+            </div>
+
+          }
+
+        } @else {
+
+          <p class="text-muted mb-0">No projects added.</p>
+
+        }
+
+      </div>
+    </div>
+
+    <div class="text-muted mb-4">
+      Submitted:
+      {{ application.submittedAt | date:'medium' }}
+    </div>
+
+    <a routerLink="/applications" class="btn btn-primary mb-4">
+      Back to Applications
+    </a>
+
+  } @else {
+
+    <div class="alert alert-warning">
+      <h4>Application Not Found</h4>
+      <p>This application may have been deleted or is unavailable.</p>
+
+      <a routerLink="/applications" class="btn btn-primary">
+        Back to Applications
+      </a>
+    </div>
+
+  }
+
+</div>
