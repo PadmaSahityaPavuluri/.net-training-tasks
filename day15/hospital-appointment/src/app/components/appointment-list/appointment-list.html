@@ -1,0 +1,67 @@
+<div class="card shadow-sm border-0 mt-4 mb-4">
+
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Appointment List</h4>
+  </div>
+
+  <div class="card-body">
+
+    <p class="text-muted">
+      Appointments received by List:
+      <strong>{{ appointments.length }}</strong>
+    </p>
+
+    <!-- Search and Filter -->
+    <div class="row mb-3">
+
+      <div class="col-md-6 mb-2">
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search patient name"
+          [(ngModel)]="searchText">
+
+      </div>
+
+      <div class="col-md-6 mb-2">
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedDepartment">
+
+          <option value="">All Departments</option>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Dermatology">Dermatology</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Neurology">Neurology</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- Appointment Cards -->
+    @if (filteredAppointments.length > 0) {
+
+      @for (appointment of filteredAppointments; track appointment.id) {
+
+        <app-appointment-card
+          [appointment]="appointment"
+          (cancelAppointment)="onCancel($event)">
+        </app-appointment-card>
+
+      }
+
+    } @else {
+
+      <div class="alert alert-warning text-center">
+        No Appointments Found
+      </div>
+
+    }
+
+  </div>
+</div>
